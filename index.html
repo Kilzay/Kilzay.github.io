@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramo Para mi Envidiosita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #f5c518;
+      --amber: #e8a000;
+      --cream: #fff8e7;
+      --deep: #1a1200;
+      --warm: #7a4f00;
+      --petal-light: #ffe566;
+      --petal-dark: #e6a800;
+      --leaf: #3a7a2a;
+      --stem: #4a6a2a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--deep);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Background radial glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 80%, #3d2900 0%, #1a1200 60%, #0a0800 100%);
+      z-index: 0;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffe56688 0%, transparent 70%);
+      animation: float-particle linear infinite;
+    }
+
+    @keyframes float-particle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Title */
+    .title {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-style: italic;
+      letter-spacing: 0.08em;
+      text-align: center;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 40px #f5c51866, 0 2px 8px #0008;
+      animation: title-glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes title-glow {
+      from { text-shadow: 0 0 30px #f5c51844, 0 2px 8px #0008; }
+      to   { text-shadow: 0 0 70px #f5c518aa, 0 0 20px #f5c51866, 0 2px 8px #0008; }
+    }
+
+    /* Bouquet SVG container */
+    .bouquet-wrap {
+      filter: drop-shadow(0 20px 60px #f5c51830) drop-shadow(0 0 100px #e8a00020);
+      animation: bouquet-sway 6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes bouquet-sway {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50%       { transform: rotate(1.5deg); }
+    }
+
+    svg.bouquet {
+      width: min(520px, 90vw);
+      height: auto;
+    }
+
+    /* Petal animations */
+    .flower-group {
+      transform-origin: center bottom;
+    }
+
+    .f1 { animation: flower-bob1 4s ease-in-out infinite; }
+    .f2 { animation: flower-bob2 4.5s ease-in-out infinite; }
+    .f3 { animation: flower-bob3 3.8s ease-in-out infinite; }
+    .f4 { animation: flower-bob4 5s ease-in-out infinite; }
+    .f5 { animation: flower-bob1 4.2s ease-in-out infinite reverse; }
+    .f6 { animation: flower-bob3 3.5s ease-in-out infinite; }
+    .f7 { animation: flower-bob2 4.8s ease-in-out infinite reverse; }
+
+    @keyframes flower-bob1 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes flower-bob2 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-9px) rotate(-2deg); }
+    }
+    @keyframes flower-bob3 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-4px) rotate(1deg); }
+    }
+    @keyframes flower-bob4 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-11px) rotate(-1.5deg); }
+    }
+
+    /* Petal shimmer */
+    .petal {
+      animation: petal-shimmer 3s ease-in-out infinite alternate;
+    }
+    @keyframes petal-shimmer {
+      from { filter: brightness(1); }
+      to   { filter: brightness(1.15) saturate(1.1); }
+    }
+
+    /* Center glow pulse */
+    .center-dot {
+      animation: center-pulse 2s ease-in-out infinite alternate;
+    }
+    @keyframes center-pulse {
+      from { filter: brightness(1); r: 9px; }
+      to   { filter: brightness(1.3); r: 11px; }
+    }
+
+    /* Ribbon tie */
+    .ribbon {
+      animation: ribbon-glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes ribbon-glow {
+      from { filter: brightness(1); }
+      to   { filter: brightness(1.2) saturate(1.1); }
+    }
+
+    /* Subtitle */
+    .subtitle {
+      margin-top: 1.8rem;
+      color: #c8940088;
+      font-size: 1.1rem;
+      font-style: italic;
+      letter-spacing: 0.15em;
+      text-transform: lowercase;
+      animation: subtitle-fade 4s ease-in-out infinite alternate;
+    }
+    @keyframes subtitle-fade {
+      from { opacity: 0.5; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="scene">
+  <div class="title">Para ti envidiosita tatamo</div>
+
+  <div class="bouquet-wrap">
+    <svg class="bouquet" viewBox="0 0 520 580" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="petalGrad1" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#ffe566"/>
+          <stop offset="100%" stop-color="#e8900a"/>
+        </radialGradient>
+        <radialGradient id="petalGrad2" cx="50%" cy="60%" r="50%">
+          <stop offset="0%" stop-color="#ffd633"/>
+          <stop offset="100%" stop-color="#cc7700"/>
+        </radialGradient>
+        <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff176"/>
+          <stop offset="40%" stop-color="#f5a623"/>
+          <stop offset="100%" stop-color="#7a3d00"/>
+        </radialGradient>
+        <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f5c51820"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#00000060"/>
+        </filter>
+        <filter id="petal-glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f5c51850"/>
+        </filter>
+        <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2d5a1a"/>
+          <stop offset="50%" stop-color="#4a7a2a"/>
+          <stop offset="100%" stop-color="#2d5a1a"/>
+        </linearGradient>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe566"/>
+          <stop offset="50%" stop-color="#f5c518"/>
+          <stop offset="100%" stop-color="#cc8800"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Stems -->
+      <g filter="url(#soft-shadow)">
+        <!-- Stem 1 - center tall -->
+        <path d="M260 530 C258 480 255 420 252 360" stroke="url(#stemGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Stem 2 - left tall -->
+        <path d="M240 530 C232 480 220 420 205 370" stroke="url(#stemGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <!-- Stem 3 - right tall -->
+        <path d="M275 530 C285 480 295 420 310 365" stroke="url(#stemGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <!-- Stem 4 - far left -->
+        <path d="M235 530 C220 480 195 440 170 400" stroke="url(#stemGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Stem 5 - far right -->
+        <path d="M280 530 C300 490 330 450 350 405" stroke="url(#stemGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Stem 6 - back left -->
+        <path d="M245 530 C235 490 220 460 185 430" stroke="url(#stemGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Stem 7 - back right -->
+        <path d="M270 530 C285 490 310 465 335 440" stroke="url(#stemGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Leaves -->
+      <g filter="url(#soft-shadow)">
+        <ellipse cx="228" cy="455" rx="22" ry="10" fill="#3a7a2a" transform="rotate(-40 228 455)"/>
+        <ellipse cx="295" cy="450" rx="22" ry="10" fill="#3a7a2a" transform="rotate(40 295 450)"/>
+        <ellipse cx="200" cy="418" rx="20" ry="8" fill="#2d6a20" transform="rotate(-50 200 418)"/>
+        <ellipse cx="318" cy="415" rx="20" ry="8" fill="#2d6a20" transform="rotate(50 318 415)"/>
+        <ellipse cx="215" cy="395" rx="18" ry="8" fill="#3a7a2a" transform="rotate(-35 215 395)"/>
+        <ellipse cx="305" cy="392" rx="18" ry="8" fill="#3a7a2a" transform="rotate(35 305 392)"/>
+      </g>
+
+      <!-- ===== FLOWERS ===== -->
+
+      <!-- FLOWER 1 – center front, big -->
+      <g class="flower-group f1" style="transform-origin: 258px 360px;" filter="url(#petal-glow)">
+        <!-- petals back row -->
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(0 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(45 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(90 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(135 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(180 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(225 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(270 258 360)"/>
+        <ellipse class="petal" cx="258" cy="310" rx="22" ry="38" fill="url(#petalGrad2)" transform="rotate(315 258 360)"/>
+        <!-- petals front row -->
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(22.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(67.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(112.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(157.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(202.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(247.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(292.5 258 360)"/>
+        <ellipse class="petal" cx="258" cy="313" rx="19" ry="34" fill="url(#petalGrad1)" transform="rotate(337.5 258 360)"/>
+        <circle class="center-dot" cx="258" cy="360" r="22" fill="url(#centerGrad)"/>
+        <circle cx="258" cy="360" r="10" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 2 – left mid -->
+      <g class="flower-group f2" style="transform-origin: 205px 370px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(0 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(51.4 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(102.8 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(154.3 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(205.7 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(257.1 205 370)"/>
+        <ellipse class="petal" cx="205" cy="328" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(308.6 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(25.7 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(77.1 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(128.6 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(180 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(231.4 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(282.9 205 370)"/>
+        <ellipse class="petal" cx="205" cy="330" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(334.3 205 370)"/>
+        <circle class="center-dot" cx="205" cy="370" r="18" fill="url(#centerGrad)"/>
+        <circle cx="205" cy="370" r="8" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 3 – right mid -->
+      <g class="flower-group f3" style="transform-origin: 310px 365px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(0 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(51.4 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(102.8 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(154.3 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(205.7 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(257.1 310 365)"/>
+        <ellipse class="petal" cx="310" cy="323" rx="18" ry="32" fill="url(#petalGrad2)" transform="rotate(308.6 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(25.7 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(77.1 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(128.6 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(180 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(231.4 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(282.9 310 365)"/>
+        <ellipse class="petal" cx="310" cy="325" rx="16" ry="29" fill="url(#petalGrad1)" transform="rotate(334.3 310 365)"/>
+        <circle class="center-dot" cx="310" cy="365" r="18" fill="url(#centerGrad)"/>
+        <circle cx="310" cy="365" r="8" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 4 – far left -->
+      <g class="flower-group f4" style="transform-origin: 170px 400px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(0 170 400)"/>
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(60 170 400)"/>
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(120 170 400)"/>
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(180 170 400)"/>
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(240 170 400)"/>
+        <ellipse class="petal" cx="170" cy="362" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(300 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(30 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(90 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(150 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(210 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(270 170 400)"/>
+        <ellipse class="petal" cx="170" cy="364" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(330 170 400)"/>
+        <circle class="center-dot" cx="170" cy="400" r="16" fill="url(#centerGrad)"/>
+        <circle cx="170" cy="400" r="7" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 5 – far right -->
+      <g class="flower-group f5" style="transform-origin: 350px 405px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(0 350 405)"/>
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(60 350 405)"/>
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(120 350 405)"/>
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(180 350 405)"/>
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(240 350 405)"/>
+        <ellipse class="petal" cx="350" cy="367" rx="16" ry="28" fill="url(#petalGrad2)" transform="rotate(300 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(30 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(90 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(150 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(210 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(270 350 405)"/>
+        <ellipse class="petal" cx="350" cy="369" rx="14" ry="25" fill="url(#petalGrad1)" transform="rotate(330 350 405)"/>
+        <circle class="center-dot" cx="350" cy="405" r="16" fill="url(#centerGrad)"/>
+        <circle cx="350" cy="405" r="7" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 6 – back left tall -->
+      <g class="flower-group f6" style="transform-origin: 185px 430px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(0 185 430)"/>
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(60 185 430)"/>
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(120 185 430)"/>
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(180 185 430)"/>
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(240 185 430)"/>
+        <ellipse class="petal" cx="185" cy="398" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(300 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(30 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(90 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(150 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(210 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(270 185 430)"/>
+        <ellipse class="petal" cx="185" cy="400" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(330 185 430)"/>
+        <circle class="center-dot" cx="185" cy="430" r="13" fill="url(#centerGrad)"/>
+        <circle cx="185" cy="430" r="6" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- FLOWER 7 – back right tall -->
+      <g class="flower-group f7" style="transform-origin: 335px 440px;" filter="url(#petal-glow)">
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(0 335 440)"/>
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(60 335 440)"/>
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(120 335 440)"/>
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(180 335 440)"/>
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(240 335 440)"/>
+        <ellipse class="petal" cx="335" cy="408" rx="13" ry="23" fill="url(#petalGrad2)" transform="rotate(300 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(30 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(90 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(150 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(210 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(270 335 440)"/>
+        <ellipse class="petal" cx="335" cy="410" rx="11" ry="20" fill="url(#petalGrad1)" transform="rotate(330 335 440)"/>
+        <circle class="center-dot" cx="335" cy="440" r="13" fill="url(#centerGrad)"/>
+        <circle cx="335" cy="440" r="6" fill="#3d1800" opacity="0.7"/>
+      </g>
+
+      <!-- Ribbon / Tie -->
+      <g class="ribbon" filter="url(#soft-shadow)">
+        <!-- Ribbon body -->
+        <path d="M210 530 C230 520 280 520 305 530 C290 545 225 545 210 530Z" fill="url(#ribbonGrad)" opacity="0.95"/>
+        <!-- Left bow loop -->
+        <path d="M215 528 C190 510 175 495 185 480 C195 465 215 475 225 490 C230 500 225 515 215 528Z" fill="url(#ribbonGrad)" opacity="0.9"/>
+        <!-- Right bow loop -->
+        <path d="M300 528 C325 510 340 495 330 480 C320 465 300 475 290 490 C285 500 290 515 300 528Z" fill="url(#ribbonGrad)" opacity="0.9"/>
+        <!-- Center knot -->
+        <ellipse cx="257" cy="528" rx="18" ry="12" fill="#f5c518"/>
+        <ellipse cx="257" cy="528" rx="10" ry="7" fill="#ffe566"/>
+        <!-- Ribbon tails -->
+        <path d="M248 538 C240 555 232 565 225 575" stroke="url(#ribbonGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M266 538 C274 555 282 565 289 575" stroke="url(#ribbonGrad)" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="subtitle">Disfrútalas aunque no sean reales 🥺  ✦</div>
+</div>
+
+<script>
+  // Generate floating particles
+  const container = document.getElementById('particles');
+  const count = 28;
+
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = 4 + Math.random() * 14;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      animation-duration: ${6 + Math.random() * 10}s;
+      animation-delay: ${-Math.random() * 12}s;
+      opacity: ${0.2 + Math.random() * 0.5};
+    `;
+    container.appendChild(p);
+  }
+</script>
+</body>
+</html>
